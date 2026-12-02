@@ -1182,6 +1182,69 @@ h1 em {
   font-size: 11px;
 }
 
+.site-footer {
+  display: flex;
+  min-height: 82px;
+  padding: 16px 7.2%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  border-top: 1px solid rgb(200 168 106 / 23%);
+  background: var(--black-soft);
+}
+
+.footer-brand {
+  gap: 9px;
+}
+
+.footer-brand .brand-emblem {
+  width: 32px;
+  height: 32px;
+}
+
+.footer-brand .brand-wordmark {
+  font-size: 12px;
+}
+
+.footer-brand .brand-wordmark span {
+  font-size: 7px;
+}
+
+.footer-copyright {
+  margin: 0;
+  color: var(--muted);
+  font-size: 10px;
+  text-align: center;
+}
+
+.footer-social {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.footer-social a {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  border: 1px solid rgb(200 168 106 / 35%);
+  border-radius: 50%;
+  color: var(--gold-light);
+  place-items: center;
+  transition: background 180ms ease, color 180ms ease, border-color 180ms ease;
+}
+
+.footer-social a:hover {
+  border-color: var(--gold);
+  background: var(--gold);
+  color: var(--black);
+}
+
+.footer-social svg {
+  width: 16px;
+  height: 16px;
+}
+
 a:focus-visible,
 button:focus-visible {
   outline: 2px solid var(--gold-light);
@@ -1256,6 +1319,12 @@ button:focus-visible {
 
   .contact {
     padding: 54px 6% 62px;
+  }
+
+  .site-footer {
+    padding: 20px 6%;
+    flex-direction: column;
+    gap: 14px;
   }
 
   .catalog-heading {
