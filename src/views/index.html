@@ -34,10 +34,10 @@
         <a href="#telefono">Teléfono</a>
       </nav>
 
-      <a class="login-link" href="#login">
+      <button class="login-link" type="button" aria-haspopup="dialog" aria-controls="login-dialog">
         <span>Login</span>
         <span class="login-icon" aria-hidden="true">↗</span>
-      </a>
+      </button>
     </header>
 
     <section class="hero" aria-label="Selección exclusiva de vehículos WolrdCar">
@@ -439,6 +439,27 @@
       <a class="location-directions" href="#" target="_blank" rel="noopener noreferrer">Abrir en Google Maps <span aria-hidden="true">↗</span></a>
     </dialog>
 
+    <dialog class="login-dialog" id="login-dialog" aria-labelledby="login-dialog-title">
+      <div class="location-dialog-heading">
+        <h2 id="login-dialog-title">Iniciar sesión</h2>
+        <button class="location-dialog-close" type="button" aria-label="Cerrar inicio de sesión">×</button>
+      </div>
+      <form class="login-form">
+        <label class="contact-field" for="login-username">
+          <span>Usuario</span>
+          <input id="login-username" name="username" type="text" autocomplete="username" required autofocus>
+        </label>
+        <label class="contact-field" for="login-password">
+          <span>Clave</span>
+          <input id="login-password" name="password" type="password" autocomplete="current-password" required>
+        </label>
+        <div class="contact-submit login-submit">
+          <button type="submit">Ingresar <span aria-hidden="true">↗</span></button>
+          <p class="contact-status login-status" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+    </dialog>
+
     <footer class="site-footer" aria-label="Pie de página">
       <a class="brand footer-brand" href="#" aria-label="WolrdCar, inicio">
         <span class="brand-emblem" aria-hidden="true">
@@ -479,6 +500,15 @@
         </a>
       </nav>
     </footer>
+
+    <nav class="section-navigation" aria-label="Navegación entre secciones">
+      <button type="button" data-section-step="-1" aria-label="Subir a la sección anterior" title="Subir">
+        <span aria-hidden="true">↑</span>
+      </button>
+      <button type="button" data-section-step="1" aria-label="Bajar a la siguiente sección" title="Bajar">
+        <span aria-hidden="true">↓</span>
+      </button>
+    </nav>
   </main>
   <script src="../assets/js/script.js"></script>
 </body>

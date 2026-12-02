@@ -16,6 +16,11 @@
   const locationMap = locationDialog?.querySelector("iframe");
   const locationDirections = locationDialog?.querySelector(".location-directions");
   const locationCloseButton = locationDialog?.querySelector(".location-dialog-close");
+  const loginButton = document.querySelector(".login-link");
+  const loginDialog = document.querySelector(".login-dialog");
+  const loginForm = loginDialog?.querySelector(".login-form");
+  const loginCloseButton = loginDialog?.querySelector(".location-dialog-close");
+  const loginStatus = loginDialog?.querySelector(".login-status");
   const testimonialSlides = Array.from(document.querySelectorAll(".testimonial-slide"));
   const testimonialCarousel = document.querySelector(".testimonial-carousel");
   const testimonialTrack = testimonialCarousel?.querySelector(".testimonial-track");
@@ -23,6 +28,39 @@
   const testimonialDots = Array.from(document.querySelectorAll(".testimonial-dot"));
   const testimonialCount = document.querySelector(".testimonial-count");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const sectionNavigation = document.querySelector(".section-navigation");
+  const sectionNavigationTargets = Array.from(
+    document.querySelectorAll(".landing > section, .landing > .site-footer")
+  );
+
+  if (sectionNavigation && sectionNavigationTargets.length) {
+    sectionNavigation.addEventListener("click", (event) => {
+      const button = event.target.closest("[data-section-step]");
+      if (!button) return;
+
+      const atPageEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+      let activeIndex = atPageEnd ? sectionNavigationTargets.length - 1 : 0;
+
+      if (!atPageEnd) {
+        sectionNavigationTargets.forEach((target, index) => {
+          if (target.getBoundingClientRect().top <= 1) activeIndex = index;
+        });
+      }
+
+      const nextIndex = Math.max(
+        0,
+        Math.min(
+          sectionNavigationTargets.length - 1,
+          activeIndex + Number(button.dataset.sectionStep)
+        )
+      );
+
+      sectionNavigationTargets[nextIndex].scrollIntoView({
+        behavior: reducedMotion.matches ? "auto" : "smooth",
+        block: "start"
+      });
+    });
+  }
 
   if (locationDialog && locationDialogTitle && locationMap && locationDirections && locationCloseButton) {
     document.querySelectorAll(".location-map-button").forEach((button) => {
@@ -44,6 +82,33 @@
     });
     locationDialog.addEventListener("close", () => {
       locationMap.removeAttribute("src");
+    });
+  }
+
+  if (loginButton && loginDialog && loginCloseButton) {
+    loginButton.addEventListener("click", () => loginDialog.showModal());
+    loginCloseButton.addEventListener("click", () => loginDialog.close());
+    loginDialog.addEventListener("click", (event) => {
+      if (event.target === loginDialog) loginDialog.close();
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && loginDialog.open) loginDialog.close();
+    });
+    loginDialog.addEventListener("close", () => {
+      const passwordField = loginForm?.querySelector('input[type="password"]');
+      if (passwordField) passwordField.value = "";
+      if (loginStatus) loginStatus.textContent = "";
+    });
+  }
+
+  if (loginForm && loginStatus) {
+    loginForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      loginStatus.textContent = "Aún falta conectar el servicio de autenticación.";
+    });
+
+    loginForm.addEventListener("input", () => {
+      loginStatus.textContent = "";
     });
   }
 
