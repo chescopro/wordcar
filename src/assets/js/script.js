@@ -29,35 +29,15 @@
   const testimonialCount = document.querySelector(".testimonial-count");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const sectionNavigation = document.querySelector(".section-navigation");
-  const sectionNavigationTargets = Array.from(
-    document.querySelectorAll(".landing > section, .landing > .site-footer")
-  );
 
-  if (sectionNavigation && sectionNavigationTargets.length) {
+  if (sectionNavigation) {
     sectionNavigation.addEventListener("click", (event) => {
-      const button = event.target.closest("[data-section-step]");
+      const button = event.target.closest("[data-scroll-target]");
       if (!button) return;
 
-      const atPageEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
-      let activeIndex = atPageEnd ? sectionNavigationTargets.length - 1 : 0;
-
-      if (!atPageEnd) {
-        sectionNavigationTargets.forEach((target, index) => {
-          if (target.getBoundingClientRect().top <= 1) activeIndex = index;
-        });
-      }
-
-      const nextIndex = Math.max(
-        0,
-        Math.min(
-          sectionNavigationTargets.length - 1,
-          activeIndex + Number(button.dataset.sectionStep)
-        )
-      );
-
-      sectionNavigationTargets[nextIndex].scrollIntoView({
+      window.scrollTo({
+        top: button.dataset.scrollTarget === "top" ? 0 : document.documentElement.scrollHeight,
         behavior: reducedMotion.matches ? "auto" : "smooth",
-        block: "start"
       });
     });
   }
